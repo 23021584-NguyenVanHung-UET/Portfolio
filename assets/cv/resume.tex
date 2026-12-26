@@ -1,0 +1,100 @@
+% CV Nguyễn Văn Hưng — biên dịch bằng XeLaTeX:  xelatex resume.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=1.345cm,right=1.345cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Arial trên Windows; nếu máy không có Arial thì dùng Liberation Sans (cùng kích thước chữ).
+\IfFontExistsTF{Arial}
+  {\setmainfont{Arial}}
+  {\setmainfont{Liberation Sans}}
+
+\definecolor{head}{HTML}{075985}
+\definecolor{muted}{HTML}{475569}
+\definecolor{rule}{HTML}{CBD5E1}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+\titleformat{\section}{\large\bfseries\color{head}}{}{0pt}{}[{\color{rule}\vspace{1.5pt}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{9pt}{5.5pt}
+
+\setlist[itemize]{leftmargin=12.5pt,labelsep=5pt,itemsep=1pt,parsep=0pt,topsep=3pt,partopsep=0pt,
+  label={\footnotesize\textbullet},before=\small}
+
+% \entry{tên in đậm}{thông tin bên phải}
+\newcommand{\entry}[2]{\textbf{#1}\hfill{\small\color{muted}#2}\par}
+\newcommand{\tech}[1]{{\small\color{muted}#1}\par}
+\newcommand{\sep}{\,\textperiodcentered\,}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Nguyễn Văn Hưng}\par\vspace{3pt}
+  Software Developer Intern\par\vspace{5pt}
+  {\small 0868932205 \enspace|\enspace \href{mailto:hungvanvip@gmail.com}{hungvanvip@gmail.com} \enspace|\enspace
+   GitHub: \href{https://github.com/23021584-NguyenVanHung-UET}{github.com/23021584-NguyenVanHung-UET}\par\vspace{2.5pt}
+   Portfolio: \href{https://hung-uet-portfolio.vercel.app/}{hung-uet-portfolio.vercel.app}\par}
+\end{center}
+\vspace{-4pt}
+
+\section{Mục tiêu nghề nghiệp}
+Sinh viên Khoa học máy tính định hướng Software Developer, tập trung xây dựng backend, API và các sản phẩm web
+xử lý dữ liệu thực tế. Mong muốn tham gia vị trí Software Developer Intern để phát triển năng lực Java/Spring Boot,
+Python/FastAPI, Next.js và thiết kế dữ liệu trong môi trường phát triển sản phẩm.
+
+\section{Kinh nghiệm}
+\entry{NestScale}{Software Developer Intern\sep 10–12/2026}
+\tech{Công nghệ: Shopify, Django, PostgreSQL, Vue, FastAPI, MCP, React}
+\begin{itemize}
+  \item Xây dựng ứng dụng Loyalty \& Reward cho Shopify: tích điểm theo đơn đã thanh toán, thu hồi khi hủy hoặc hoàn tiền, hết hạn điểm, phân hạng và đổi điểm lấy mã giảm giá.
+  \item Xây dựng sổ cái điểm bằng Django/PostgreSQL với phân bổ theo lô FEFO và xử lý nợ điểm; xử lý webhook đơn hàng, hoàn tiền, khách hàng và webhook tuân thủ dữ liệu của Shopify; hơn 500 test backend.
+  \item Dựng trang quản trị nhúng trong Shopify Admin bằng Vue, widget storefront bằng theme app extension và extension cho trang tài khoản, trang cảm ơn của khách.
+  \item Phát triển DramaTool Server, server MCP cho webapp làm phim ngắn AI: kiến trúc bốn tầng với FastAPI/PostgreSQL, giao diện React, hơn 700 test và triển khai lên VPS.
+\end{itemize}
+\vspace{4pt}
+\entry{Công ty Cổ phần An toàn thông tin Việt Nam V2 - V2SECURE}{Fullstack Developer Intern\sep 04–10/2026}
+\tech{Công nghệ: PHP, Zend Framework, Elasticsearch, Linux}
+\begin{itemize}
+  \item Chỉnh sửa giao diện và hỗ trợ phát triển các thành phần fullstack trên PHP/Zend Framework theo yêu cầu nhóm.
+  \item Tối ưu truy vấn Elasticsearch và các câu lệnh Linux phục vụ quá trình phát triển, kiểm tra và vận hành.
+  \item Tìm hiểu các giải pháp an ninh mạng gồm WAF, SIEM và EDR để hỗ trợ hiểu bài toán sản phẩm.
+\end{itemize}
+
+\section{Học vấn}
+\textbf{Trường Đại học Công nghệ - Đại học Quốc gia Hà Nội}\hfill{\color{muted}2023–2027}\par
+Khoa học máy tính\hfill GPA: 2.9\par
+
+\section{Kỹ năng}
+\textbf{Ngôn ngữ lập trình:} PHP, Java, Python, TypeScript, JavaScript, SQL.\par
+\textbf{Framework:} Zend Framework, Spring Boot, Spring Security, Spring Data JPA, Spring OAuth2, Next.js, React, Vue, FastAPI,
+Django, Django REST Framework, Pydantic, KaTeX, Tailwind CSS.\par
+\textbf{Cơ sở dữ liệu \& Hạ tầng dữ liệu:} Elasticsearch, PostgreSQL, Supabase, SQLite, Flyway, RabbitMQ, MinIO/S3-compatible object storage.\par
+\textbf{Công cụ \& DevOps:} Docker Compose, Maven, npm, Playwright, Git, Linux, PyMuPDF, Pillow, OpenCV, python-docx,
+boto3, pika, pytesseract.\par
+\textbf{Bảo mật ứng dụng web \& Pentest:} Kiến thức nền tảng về bảo mật web, nhận diện rủi ro và quy trình kiểm thử bảo mật ứng dụng web.\par
+\textbf{Ngoại ngữ:} Đọc hiểu tiếng Anh tốt.\par
+
+\section{Dự án nổi bật}
+\entry{\href{https://github.com/23021584-NguyenVanHung-UET/math-exam-platform}{MathExam Platform [GitHub]} - Thi Toán và xử lý đề OCR}{Java 21\sep Spring Boot\sep Next.js\sep FastAPI\sep PostgreSQL}
+\begin{itemize}
+  \item Xây dựng xác thực JWT/OAuth2 với refresh token trong cookie HttpOnly, BCrypt, role hierarchy \code{ADMIN > TEACHER > STUDENT} và API stateless trên Spring Security.
+  \item Thiết kế question bank và quy trình tạo đề với CRUD, lọc/phân trang, publish/archive, topic, bulk tag, tạo đề theo ma trận và snapshot câu hỏi; schema qua 21 Flyway migration.
+  \item Triển khai phiên thi với autosave, submit/hết hạn, ba chiến lược chấm điểm, lịch sử kết quả và analytics theo học sinh.
+  \item Xây dựng pipeline OCR PDF/DOCX/ảnh bằng FastAPI và worker RabbitMQ–MinIO, giữ LaTeX, bảng, hình và chuyển kết quả chưa chắc chắn sang \code{needs\_manual\_review}.
+\end{itemize}
+\vspace{4pt}
+\entry{\href{https://thpt2026-iota.vercel.app/}{THPT Score Explorer 2026 [Demo]} - Tra cứu điểm và xếp hạng}{Next.js\sep TypeScript\sep Supabase\sep PostgreSQL\sep Python}
+\begin{itemize}
+  \item Xây dựng API \code{/api/lookup} kiểm tra SBD 8 chữ số, truy vấn view \code{scores\_with\_tohop}, ghi log tìm kiếm và cache kết quả; triển khai phiên bản trực tuyến trên Vercel.
+  \item Thiết kế hàm PostgreSQL \code{get\_rankings} và API \code{/api/rank} cho tổng điểm cùng 5 tổ hợp A00, A01, B00, C00, D01 ở cấp tỉnh/toàn quốc.
+  \item Tự động thu thập và chuẩn hóa dữ liệu bằng AES-GCM, \code{ThreadPoolExecutor} tối đa 20–30 workers, nhập Supabase theo batch 500 bản ghi; tiền xử lý 13.290 hồ sơ local để tính rank theo tỉnh/trường.
+\end{itemize}
+
+\end{document}
