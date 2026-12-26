@@ -129,8 +129,9 @@ html[lang='vi'] .lang-vi, html[lang='en'] .lang-en { color: var(--accent); }
 .mcp-art { background: radial-gradient(ellipse at 80% 30%, #f7f6ff, transparent 70%), #e8e9fb; color: #343c78; }
 .mcp-art .auth-node { border-color: #cfd2f0; background: #fafaff; }.mcp-art .auth-core { color: #fff; background: #4453b8; border-color: #4453b8; box-shadow: 0 10px 22px -12px #343f96; }.mcp-art .flow-line { color: #7178b0; }
 .mcp-diagram .auth-diagram { margin: 22px 0 16px; }
-.mcp-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 22px; font: .66rem var(--sans); }.mcp-steps span { padding: 5px 10px; border: 1px dashed #b9bde6; border-radius: 99px; background: #ffffff8c; }
-.project-wide { grid-template-columns: 1.05fr 1fr; margin: 28px 0 0; }
+.mcp-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 16px; font: .66rem var(--sans); }.mcp-steps span { padding: 5px 10px; border: 1px dashed #b9bde6; border-radius: 99px; background: #ffffff8c; }
+.project-wide { grid-template-columns: 1.05fr 1fr; }
+.mcp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 22px; }.mcp-stats div { padding: 11px 8px 10px; border: 1px solid #cfd2f0; border-radius: 10px; background: #ffffffb3; text-align: center; }.mcp-stats strong { display: block; font: 650 1rem var(--sans); color: #2c357f; white-space: nowrap; }.mcp-stats div > span { display: block; margin-top: 3px; font-size: .6rem; line-height: 1.35; }
 .project-wide .project-art { order: 2; min-height: 400px; padding: 28px 32px; border-bottom: 0; border-left: 1px solid var(--line); }
 .project-private { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 9px 14px; border: 1px dashed var(--line); border-radius: 9px; font-size: .76rem; color: var(--muted); }.project-private svg { width: 15px; height: 15px; flex: none; }
 /* Project copy */

@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const caseStudies = {
     scores: {
-      number: '01',
+      number: '02',
       vi: {
         title: 'Từ API mã hóa đến hệ thống tra cứu có người dùng thật',
         intro: 'THPT Score Explorer 2026 xử lý toàn bộ vòng đời dữ liệu: crawl, kiểm tra, chuẩn hóa, lưu trữ, tra cứu và theo dõi vận hành.',
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     },
     smartshop: {
-      number: '02',
+      number: '03',
       vi: {
         title: 'Từ luồng đăng nhập đến backend xác thực có trạng thái rõ ràng',
         intro: 'SmartShopAI tập trung xây dựng backend xác thực cho ứng dụng thương mại điện tử bằng Spring Boot, Spring Security, JPA và PostgreSQL.',
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     },
     'math-exam': {
-      number: '03',
+      number: '04',
       vi: {
         title: 'Từ tài liệu rời rạc đến pipeline question bank',
         intro: 'MathExam Platform kết nối extraction, OCR review, question bank và exam session trong một hệ thống có trạng thái rõ ràng.',
@@ -85,29 +85,35 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     },
     dramatool: {
-      number: '04',
+      number: '01',
       vi: {
-        title: 'Từ bộ skill viết kịch bản đến dây chuyền làm phim có kiểm soát',
-        intro: 'DramaTool Server là server MCP đứng sau một webapp làm phim ngắn AI nhiều tập. Server không gọi LLM: trợ lý AI của người dùng suy luận qua MCP, còn server giữ dữ liệu, kiểm tra kết quả và điều phối việc tạo ảnh, video.',
+        title: 'Chuyển quy trình làm phim thực tế thành dây chuyền sản phẩm cho AI',
+        intro: 'DramaTool Server là server MCP đứng sau webapp làm phim ngắn AI nhiều tập của NestScale. Server không gọi LLM: Claude hoặc ChatGPT của người dùng viết qua MCP, còn server giữ dữ liệu, kiểm kết quả, tính trạng thái và điều phối tạo ảnh, video. Mình phát triển server, webapp và tối ưu bộ skill qua 178 commit.',
         highlights: [
-          ['01 / AI & server', 'Trợ lý AI như Claude hay ChatGPT kết nối qua MCP có OAuth. Server dựng gói việc cho từng bước, nhận kết quả và lưu lại. AI không tự tiêu tiền: người dùng duyệt nội dung và chi phí trên webapp.'],
-          ['02 / Step pipeline', 'Truyện nguồn đi qua các bước chia tập, kiểm kê tài sản, kịch bản, kế hoạch Shot và prompt. Mỗi bước có checker riêng; khi đầu vào đổi, các bước phía sau được đánh dấu stale kèm lý do.'],
-          ['03 / Architecture', 'Code chia bốn tầng core / app / infra / adapters. Tầng core không biết database, web hay MCP; bốn hợp đồng import-linter chặn import sai tầng.'],
-          ['04 / Data & media', 'PostgreSQL với SQLAlchemy và 32 migration Alembic; file lưu trên S3. Worker chạy nền gọi API tạo ảnh và video, tách khỏi luồng xử lý request.'],
-          ['05 / Testing & UI', 'Hơn 700 hàm test pytest, gồm test đầu-cuối qua HTTP. Webapp viết bằng React, TypeScript và Vite, kiểm thử bằng Vitest.'],
-          ['06 / Scope', 'Đây là sản phẩm nội bộ của NestScale nên mã nguồn không công khai. Mình sẵn sàng trao đổi về kiến trúc và cách triển khai khi phỏng vấn.']
+          ['01 / Pipeline', 'Quy trình của đội làm phim được mô hình hóa thành các bước có đầu vào, đầu ra rõ ràng: chia tập, nền tảng đạo diễn, kiểm kê cảnh, bảng bóc tách tài sản, kịch bản và kế hoạch Shot, gom Short, prompt video, tạo video, duyệt hình. Mỗi bước là một skill cho AI và một tool lưu có schema.'],
+          ['02 / Checker & state', 'Hơn 50 luật checker soát kết quả ngay khi AI lưu và trả lỗi cụ thể để AI tự sửa. Trạng thái không lưu thành cờ mà tính từ revision: none, draft, passed, adopted, stale. Mỗi bản chốt ghi lại nó dựa trên bản nào, nên khi kịch bản đổi thì kế hoạch Shot và prompt phía sau tự chuyển sang stale kèm lý do.'],
+          ['03 / Prompt optimization', 'Viết lại bộ 12 skill theo nguyên tắc nạp theo nhu cầu: phần luôn nạp của skill đạo diễn giảm từ 250.540 xuống 11.681 ký tự, skill prompt video từ 108.466 xuống 8.205. Định dạng đầu ra chuyển vào schema của tool, thông số kỹ thuật lấy từ production profile thay vì viết cứng trong prompt.'],
+          ['04 / Measure, then cut', 'Server ghi thời gian và dung lượng của mọi lời gọi tool, nên mỗi lượt chạy thật đều thành benchmark. Số đo cho thấy hai bước storyboard và tài sản tập chỉ lặp lại việc; bỏ đi, đoạn từ kế hoạch Shot đến prompt giảm từ 28–32 phút xuống 4–9 phút mỗi tập mà prompt vẫn đạt. Chế độ vá cho AI chỉ gửi phần thay đổi thay vì viết lại cả Cảnh.'],
+          ['05 / Real runs', 'Với một dự án 30 tập chạy trên VPS, phần chung của cả phim xong trong 16 phút AI làm việc, mỗi tập khoảng 13 phút, và một tập đi từ kịch bản đến đủ video trong khoảng 30 phút khi đã có tạo hình.'],
+          ['06 / Money & media', 'AI không có tool nào tiêu tiền: ảnh và video chỉ được tạo khi người có quyền bấm trên webapp. Hàng đợi video giữ số việc dưới hạn mức của nhà cung cấp, ưu tiên team đang chạy ít việc nhất và không gửi lại việc đã gửi để tránh trả tiền hai lần. Video xong được chép ngay sang S3.'],
+          ['07 / Performance', 'Đo tải cho thấy nút thắt là webapp hỏi lại mỗi 5 giây chứ không phải AI. Link ảnh ổn định và ảnh thu nhỏ (2,4 MB còn khoảng 35 KB), sau đó ETag/304 đưa thông lượng từ khoảng 18 lên hơn 300 lượt/giây, p95 dưới 40 ms.'],
+          ['08 / Architecture & tests', 'Bốn tầng core / app / infra / adapters với bốn hợp đồng import-linter; tầng core là hàm thuần, không biết database, web hay MCP. Hơn 700 hàm test pytest gồm test đầu-cuối qua HTTP, 32 migration Alembic, webapp React và TypeScript kiểm thử bằng Vitest.'],
+          ['09 / Scope', 'Đây là sản phẩm nội bộ của NestScale nên mã nguồn không công khai. Mình sẵn sàng trao đổi về kiến trúc và cách triển khai khi phỏng vấn.']
         ]
       },
       en: {
-        title: 'From screenwriting skills to a controlled film-production pipeline',
-        intro: 'DramaTool Server is the MCP server behind a web app for producing multi-episode AI short films. The server never calls an LLM: the user’s AI assistant reasons over MCP, while the server owns the data, validates results and orchestrates image and video generation.',
+        title: 'Turning a real film-production process into a product pipeline for AI',
+        intro: 'DramaTool Server is the MCP server behind NestScale’s web app for multi-episode AI short films. The server never calls an LLM: the user’s Claude or ChatGPT writes over MCP, while the server owns the data, validates results, computes state and orchestrates image and video generation. I built the server and web app and optimized the skill set across 178 commits.',
         highlights: [
-          ['01 / AI & server', 'AI assistants such as Claude or ChatGPT connect over MCP with OAuth. The server builds a task pack for each step, receives the result and stores it. The AI never spends money on its own: people approve content and cost in the web app.'],
-          ['02 / Step pipeline', 'Source stories move through episode splitting, asset inventory, screenplay, shot planning and prompts. Each step has its own checker; when an input changes, downstream steps are marked stale with a reason.'],
-          ['03 / Architecture', 'The code is split into core, app, infra and adapters. The core layer knows nothing about the database, web or MCP; four import-linter contracts block cross-layer imports.'],
-          ['04 / Data & media', 'PostgreSQL with SQLAlchemy and 32 Alembic migrations; files are stored on S3. Background workers call image and video generation APIs outside the request path.'],
-          ['05 / Testing & UI', '700+ pytest test functions, including end-to-end tests over HTTP. The web app is built with React, TypeScript and Vite and tested with Vitest.'],
-          ['06 / Scope', 'This is an internal NestScale product, so the source code is private. I’m happy to walk through the architecture and implementation in an interview.']
+          ['01 / Pipeline', 'The film team’s process is modelled as steps with explicit inputs and outputs: episode split, series direction, scene inventory, asset breakdown sheet, screenplay and shot plan, short grouping, video prompts, video generation and visual review. Each step is an AI skill plus a save tool with a schema.'],
+          ['02 / Checker & state', '50+ checker rules validate output the moment the AI saves and return specific errors it can fix itself. State is never stored as a flag; it is computed from revisions: none, draft, passed, adopted, stale. Each adopted revision records what it was based on, so when a screenplay changes, the downstream shot plan and prompts turn stale with a reason.'],
+          ['03 / Prompt optimization', 'Rewrote the 12 skills around load-on-demand: the always-loaded part of the director skill went from 250,540 to 11,681 characters, and the video-prompt skill from 108,466 to 8,205. Output formats moved into tool schemas, and technical parameters come from a production profile instead of being hard-coded in prompts.'],
+          ['04 / Measure, then cut', 'The server logs the time and size of every tool call, so each real run becomes a benchmark. The numbers showed that the storyboard and per-episode asset steps only repeated work; removing them took shot plan to prompts from 28–32 down to 4–9 minutes per episode with prompts still passing. A patch mode lets the AI send only what changed instead of rewriting a whole scene.'],
+          ['05 / Real runs', 'On a 30-episode project running on a VPS, the film-wide steps finished in 16 minutes of AI work, each episode took about 13 minutes, and one episode went from screenplay to all videos in about 30 minutes once visuals were ready.'],
+          ['06 / Money & media', 'The AI has no tool that spends money: images and videos are generated only when an authorized person clicks in the web app. The video queue stays under the provider’s concurrency limit, serves the team with the fewest running jobs first and never resubmits a sent job, so nothing is paid for twice. Finished videos are copied straight to S3.'],
+          ['07 / Performance', 'Load tests showed the bottleneck was the web app polling every 5 seconds, not the AI. Stable image links and thumbnails (2.4 MB down to about 35 KB), then ETag/304, raised throughput from about 18 to 300+ requests per second with p95 under 40 ms.'],
+          ['08 / Architecture & tests', 'Four layers — core, app, infra, adapters — with four import-linter contracts; the core is pure functions that know nothing about the database, web or MCP. 700+ pytest test functions including end-to-end tests over HTTP, 32 Alembic migrations, and a React and TypeScript web app tested with Vitest.'],
+          ['09 / Scope', 'This is an internal NestScale product, so the source code is private. I’m happy to walk through the architecture and implementation in an interview.']
         ]
       }
     }

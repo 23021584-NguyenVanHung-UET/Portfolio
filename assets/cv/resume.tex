@@ -51,10 +51,12 @@ Python/FastAPI, Next.js và thiết kế dữ liệu trong môi trường phát 
 
 \section{Kinh nghiệm}
 \entry{NestScale}{Software Developer Intern\sep 10–12/2026}
-\tech{Công nghệ: Shopify, Django, PostgreSQL, Vue, FastAPI, MCP, React}
+\tech{Công nghệ: Python, FastAPI, MCP, PostgreSQL, S3, React, TypeScript, Shopify, Django, Vue}
 \begin{itemize}
+  \item Phát triển DramaTool Server, server MCP đứng sau webapp làm phim ngắn AI nhiều tập: chuyển quy trình làm phim thực tế (chia tập, kiểm kê cảnh, bảng tài sản, kịch bản, kế hoạch Shot, gom Short, prompt, video) thành dây chuyền trên code; mỗi bước có checker (hơn 50 luật), trạng thái tính từ revision và phiếu duyệt của người dùng.
+  \item Tối ưu bộ 12 skill (prompt) cho AI: phần luôn nạp giảm tới 95\% (250.540 xuống 11.681 ký tự); ghi số đo mọi lời gọi tool, từ đó bỏ hai bước thừa, đưa đoạn từ kế hoạch Shot đến prompt của mỗi tập từ 28–32 phút xuống 4–9 phút.
+  \item Thiết kế kiến trúc bốn tầng (import-linter) với FastAPI, PostgreSQL, S3; hàng đợi tạo video chia lượt công bằng theo team, không trả tiền hai lần; ETag/304 nâng thông lượng webapp từ khoảng 18 lên hơn 300 lượt/giây; hơn 700 test, triển khai trên VPS.
   \item Xây dựng ứng dụng Loyalty \& Reward cho Shopify bằng Django, PostgreSQL và Vue: tích điểm theo đơn hàng, đổi điểm lấy mã giảm giá, xử lý webhook và extension cho storefront.
-  \item Phát triển DramaTool Server, server MCP cho webapp làm phim ngắn AI: kiến trúc bốn tầng với FastAPI/PostgreSQL, giao diện React, hơn 700 test và triển khai lên VPS.
 \end{itemize}
 \vspace{4pt}
 \entry{Công ty Cổ phần An toàn thông tin Việt Nam V2 - V2SECURE}{Fullstack Developer Intern\sep 04–10/2026}
@@ -93,14 +95,6 @@ boto3, pika, pytesseract.\par
   \item Xây dựng API \code{/api/lookup} kiểm tra SBD 8 chữ số, truy vấn view \code{scores\_with\_tohop}, ghi log tìm kiếm và cache kết quả; triển khai phiên bản trực tuyến trên Vercel.
   \item Thiết kế hàm PostgreSQL \code{get\_rankings} và API \code{/api/rank} cho tổng điểm và 5 tổ hợp A00, A01, B00, C00, D01 cấp tỉnh/toàn quốc.
   \item Tự động thu thập và chuẩn hóa dữ liệu bằng AES-GCM, \code{ThreadPoolExecutor} tối đa 20–30 workers, nhập Supabase theo batch 500 bản ghi; tiền xử lý 13.290 hồ sơ local để tính rank theo tỉnh/trường.
-\end{itemize}
-
-\vspace{4pt}
-\entry{\href{https://github.com/23021584-NguyenVanHung-UET/SmartShopAI}{SmartShopAI [GitHub]} - Backend xác thực cho ứng dụng thương mại điện tử}{Java 17\sep Spring Boot\sep Spring Security\sep JPA}
-\begin{itemize}
-  \item Triển khai REST API đăng ký/đăng nhập tại \code{/api/auth} bằng \code{AuthController}, \code{AuthService} và \code{UserRepository}.
-  \item Thiết kế entity \code{User} với username duy nhất, password, role và full name, kết nối PostgreSQL qua Spring Data JPA.
-  \item Tích hợp JWT HS256 với \code{JwtUtil}, cấu hình session stateless, CORS và yêu cầu xác thực cho các endpoint ngoài luồng auth.
 \end{itemize}
 
 \end{document}
