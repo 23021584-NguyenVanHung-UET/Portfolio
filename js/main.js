@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ['03 / Architecture', 'Code chia bốn tầng core / app / infra / adapters. Tầng core không biết database, web hay MCP; bốn hợp đồng import-linter chặn import sai tầng.'],
           ['04 / Data & media', 'PostgreSQL với SQLAlchemy và 32 migration Alembic; file lưu trên S3. Worker chạy nền gọi API tạo ảnh và video, tách khỏi luồng xử lý request.'],
           ['05 / Testing & UI', 'Hơn 700 hàm test pytest, gồm test đầu-cuối qua HTTP. Webapp viết bằng React, TypeScript và Vite, kiểm thử bằng Vitest.'],
-          ['06 / Scope', 'Đây là sản phẩm nội bộ nên mã nguồn không công khai. Mình sẵn sàng trao đổi về kiến trúc và cách triển khai khi phỏng vấn.']
+          ['06 / Scope', 'Đây là sản phẩm nội bộ của NestScale nên mã nguồn không công khai. Mình sẵn sàng trao đổi về kiến trúc và cách triển khai khi phỏng vấn.']
         ]
       },
       en: {
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ['03 / Architecture', 'The code is split into core, app, infra and adapters. The core layer knows nothing about the database, web or MCP; four import-linter contracts block cross-layer imports.'],
           ['04 / Data & media', 'PostgreSQL with SQLAlchemy and 32 Alembic migrations; files are stored on S3. Background workers call image and video generation APIs outside the request path.'],
           ['05 / Testing & UI', '700+ pytest test functions, including end-to-end tests over HTTP. The web app is built with React, TypeScript and Vite and tested with Vitest.'],
-          ['06 / Scope', 'This is an internal product, so the source code is private. I’m happy to walk through the architecture and implementation in an interview.']
+          ['06 / Scope', 'This is an internal NestScale product, so the source code is private. I’m happy to walk through the architecture and implementation in an interview.']
         ]
       }
     }

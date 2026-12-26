@@ -160,6 +160,7 @@ html[lang='vi'] .lang-vi, html[lang='en'] .lang-en { color: var(--accent); }
 /* Experience and education */
 .section-experience { background: var(--paper); border-block: 1px solid var(--line); }
 .experience-layout { display: grid; grid-template-columns: .85fr 1.4fr; gap: 100px; }.experience-heading > p { margin-top: 22px; max-width: 320px; font-size: .95rem; }
+.experience-list { display: grid; gap: 24px; min-width: 0; }
 .experience-card { padding: 32px 36px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
 .experience-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
 .company-mark { display: flex; align-items: baseline; gap: 3px; font: 700 1.5rem var(--sans); color: var(--accent); }.company-mark > span { font-size: .58rem; letter-spacing: .06em; }.date-pill { color: var(--muted); font: .71rem var(--mono); border: 1px solid var(--line); padding: 7px 10px; border-radius: 5px; }
