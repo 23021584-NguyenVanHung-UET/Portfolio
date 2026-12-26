@@ -1,6 +1,6 @@
 % CV Nguyễn Văn Hưng — biên dịch bằng XeLaTeX:  xelatex resume.tex
 \documentclass[10pt,a4paper]{article}
-\usepackage[left=1.345cm,right=1.345cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage[left=1.345cm,right=1.345cm,top=1.15cm,bottom=1.1cm]{geometry}
 \usepackage{fontspec}
 \usepackage{xcolor}
 \usepackage{titlesec}
@@ -22,7 +22,7 @@
 \raggedbottom
 
 \titleformat{\section}{\large\bfseries\color{head}}{}{0pt}{}[{\color{rule}\vspace{1.5pt}\titlerule[0.5pt]}]
-\titlespacing*{\section}{0pt}{9pt}{5.5pt}
+\titlespacing*{\section}{0pt}{8pt}{5pt}
 
 \setlist[itemize]{leftmargin=12.5pt,labelsep=5pt,itemsep=1pt,parsep=0pt,topsep=3pt,partopsep=0pt,
   label={\footnotesize\textbullet},before=\small}
@@ -53,9 +53,7 @@ Python/FastAPI, Next.js và thiết kế dữ liệu trong môi trường phát 
 \entry{NestScale}{Software Developer Intern\sep 10–12/2026}
 \tech{Công nghệ: Shopify, Django, PostgreSQL, Vue, FastAPI, MCP, React}
 \begin{itemize}
-  \item Xây dựng ứng dụng Loyalty \& Reward cho Shopify: tích điểm theo đơn đã thanh toán, thu hồi khi hủy hoặc hoàn tiền, hết hạn điểm, phân hạng và đổi điểm lấy mã giảm giá.
-  \item Xây dựng sổ cái điểm bằng Django/PostgreSQL với phân bổ theo lô FEFO và xử lý nợ điểm; xử lý webhook đơn hàng, hoàn tiền, khách hàng và webhook tuân thủ dữ liệu của Shopify; hơn 500 test backend.
-  \item Dựng trang quản trị nhúng trong Shopify Admin bằng Vue, widget storefront bằng theme app extension và extension cho trang tài khoản, trang cảm ơn của khách.
+  \item Xây dựng ứng dụng Loyalty \& Reward cho Shopify bằng Django, PostgreSQL và Vue: tích điểm theo đơn hàng, đổi điểm lấy mã giảm giá, xử lý webhook và extension cho storefront.
   \item Phát triển DramaTool Server, server MCP cho webapp làm phim ngắn AI: kiến trúc bốn tầng với FastAPI/PostgreSQL, giao diện React, hơn 700 test và triển khai lên VPS.
 \end{itemize}
 \vspace{4pt}
@@ -93,8 +91,16 @@ boto3, pika, pytesseract.\par
 \entry{\href{https://thpt2026-iota.vercel.app/}{THPT Score Explorer 2026 [Demo]} - Tra cứu điểm và xếp hạng}{Next.js\sep TypeScript\sep Supabase\sep PostgreSQL\sep Python}
 \begin{itemize}
   \item Xây dựng API \code{/api/lookup} kiểm tra SBD 8 chữ số, truy vấn view \code{scores\_with\_tohop}, ghi log tìm kiếm và cache kết quả; triển khai phiên bản trực tuyến trên Vercel.
-  \item Thiết kế hàm PostgreSQL \code{get\_rankings} và API \code{/api/rank} cho tổng điểm cùng 5 tổ hợp A00, A01, B00, C00, D01 ở cấp tỉnh/toàn quốc.
+  \item Thiết kế hàm PostgreSQL \code{get\_rankings} và API \code{/api/rank} cho tổng điểm và 5 tổ hợp A00, A01, B00, C00, D01 cấp tỉnh/toàn quốc.
   \item Tự động thu thập và chuẩn hóa dữ liệu bằng AES-GCM, \code{ThreadPoolExecutor} tối đa 20–30 workers, nhập Supabase theo batch 500 bản ghi; tiền xử lý 13.290 hồ sơ local để tính rank theo tỉnh/trường.
+\end{itemize}
+
+\vspace{4pt}
+\entry{\href{https://github.com/23021584-NguyenVanHung-UET/SmartShopAI}{SmartShopAI [GitHub]} - Backend xác thực cho ứng dụng thương mại điện tử}{Java 17\sep Spring Boot\sep Spring Security\sep JPA}
+\begin{itemize}
+  \item Triển khai REST API đăng ký/đăng nhập tại \code{/api/auth} bằng \code{AuthController}, \code{AuthService} và \code{UserRepository}.
+  \item Thiết kế entity \code{User} với username duy nhất, password, role và full name, kết nối PostgreSQL qua Spring Data JPA.
+  \item Tích hợp JWT HS256 với \code{JwtUtil}, cấu hình session stateless, CORS và yêu cầu xác thực cho các endpoint ngoài luồng auth.
 \end{itemize}
 
 \end{document}
