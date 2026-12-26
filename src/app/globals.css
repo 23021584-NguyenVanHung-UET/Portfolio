@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+/* Geist. Các dải ký tự được tách rời nhau: nếu file latin nhận cả dấu rời (U+300-323)
+   thì những chữ như "ễ", "ế" sẽ bị ghép dấu sai. */
+@font-face { font-family: Geist; src: url("/fonts/geist-extra.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+2190-2199, U+221A, U+221E, U+222B, U+2260, U+2264-2265; }
+@font-face { font-family: Geist; src: url("/fonts/geist-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+100-101, U+104-10F, U+112-127, U+12A-167, U+16A-17E, U+20AB; }
+@font-face { font-family: Geist; src: url("/fonts/geist-vietnamese.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9; }
+@font-face { font-family: Geist; src: url("/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+131, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC, U+2212; }
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Đổi màu, chất kính, ảnh nền của cả trang ở hai khối dưới đây */
+:root {
+  color-scheme: light;
+  --bg: #f4faff;
+  --ink: #0a2540;
+  --ink-soft: #1f4261;
+  --muted: #456280;
+  --line: #c6e3f7;
+  --accent: #0a6fc2;
+  --icon: #1b8ad9;
+  --underline: #6db6e8;
+
+  --button: #66c2ff;
+  --button-ink: #0a2540;
+
+  /* Kính */
+  --glass-filter: blur(16px) saturate(1.1);
+  --glass-shadow: inset 0 1px 1px #fff, inset 0 -8px 18px -8px rgba(90, 185, 250, .24), 0 0 0 .5px rgba(40, 130, 200, .22), 0 22px 48px -20px rgba(30, 115, 180, .32);
+  --glass-rim: linear-gradient(140deg, #fff, rgba(255, 255, 255, .35) 32%, rgba(150, 215, 255, .4) 64%, #fff);
+  --glass-solid: #fff;
+  --glass-nav: rgba(255, 255, 255, .5);
+  --glass-menu: rgba(255, 255, 255, .92);
+  --glass-ghost: rgba(255, 255, 255, .6);
+  --glass-tag: rgba(240, 250, 255, .62);
+  --glass-panel: rgba(240, 250, 255, .66);
+  --glass-bar: rgba(255, 255, 255, .74);
+  --tile: rgba(255, 255, 255, .55);
+
+  --field: rgba(255, 255, 255, .78);
+  --field-line: #4b91c4;
+  --placeholder: #456280;
+
+  --step-done: rgba(255, 255, 255, .72);
+  --step-stale: rgba(255, 255, 255, .4);
+  --step-edited: #66c2ff;
+  --step-edited-ink: #0a2540;
+
+  /* Hai khung luôn sáng: SmartShopAI và MathExam */
+  --paper: #dbf0ff;
+  --paper-lens: #eaf6ff;
+  --paper-ink: #0a2540;
+  --paper-muted: #456280;
+  --lens-edge-a: rgba(40, 150, 235, .5);
+  --lens-edge-b: rgba(110, 210, 255, .7);
+
+  --img-h: url("/img/h-light.webp");
+  --img-beams: url("/img/beams-light.jpg");
+  --img-water: url("/img/water-light.jpg");
+  --img-rings: url("/img/rings-light.jpg");
+  --img-silk: url("/img/silk-light.jpg");
+  --scene: #a9dcff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050506;
+  --ink: #f5f5f7;
+  --ink-soft: #d6d9e4;
+  --muted: #a6a6af;
+  --line: #26262c;
+  --accent: #6cb2ff;
+  --icon: #f5f5f7;
+  --underline: #5a5a64;
+
+  --button: #f5f5f7;
+  --button-ink: #050506;
+
+  --glass-filter: blur(16px) saturate(1.7) brightness(1.06);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 22px rgba(255, 255, 255, .07), 0 24px 60px -20px rgba(0, 0, 0, .65);
+  --glass-rim: linear-gradient(140deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .1) 32%, rgba(255, 255, 255, .06) 64%, rgba(255, 255, 255, .5));
+  --glass-solid: #1b1b22;
+  --glass-nav: rgba(28, 28, 34, .46);
+  --glass-menu: rgba(20, 20, 26, .92);
+  --glass-ghost: rgba(255, 255, 255, .08);
+  --glass-tag: rgba(12, 12, 20, .42);
+  --glass-panel: rgba(6, 12, 34, .46);
+  --glass-bar: rgba(12, 5, 22, .66);
+  --tile: rgba(255, 255, 255, .09);
+
+  --field: rgba(4, 8, 24, .5);
+  --field-line: rgba(255, 255, 255, .45);
+  --placeholder: #c3cbe0;
+
+  --step-done: rgba(255, 255, 255, .12);
+  --step-stale: rgba(10, 4, 18, .5);
+  --step-edited: rgba(255, 255, 255, .92);
+  --step-edited-ink: #0b0b12;
+
+  --paper: #ededf0;
+  --paper-lens: #efeff2;
+  --paper-ink: #0b0b12;
+  --paper-muted: #5e5e68;
+  --lens-edge-a: rgba(90, 150, 255, .55);
+  --lens-edge-b: rgba(255, 120, 90, .45);
+
+  --img-h: url("/img/h-dark.webp");
+  --img-beams: url("/img/beams-dark.jpg");
+  --img-water: url("/img/water-dark.jpg");
+  --img-rings: url("/img/rings-dark.jpg");
+  --img-silk: url("/img/silk-dark.jpg");
+  --scene: #0a0a12;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-icon: var(--icon);
+  --color-underline: var(--underline);
+  --color-button: var(--button);
+  --color-button-ink: var(--button-ink);
+  --color-glass-nav: var(--glass-nav);
+  --color-glass-menu: var(--glass-menu);
+  --color-glass-ghost: var(--glass-ghost);
+  --color-glass-tag: var(--glass-tag);
+  --color-glass-panel: var(--glass-panel);
+  --color-glass-bar: var(--glass-bar);
+  --color-tile: var(--tile);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-placeholder: var(--placeholder);
+  --color-step-done: var(--step-done);
+  --color-step-stale: var(--step-stale);
+  --color-step-edited: var(--step-edited);
+  --color-step-edited-ink: var(--step-edited-ink);
+  --color-paper: var(--paper);
+  --color-paper-lens: var(--paper-lens);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
+  --color-scene: var(--scene);
+
+  --font-sans: Geist, "Segoe UI", system-ui, sans-serif;
+  --background-image-glass-h: var(--img-h);
+  --background-image-beams: var(--img-beams);
+  --background-image-water: var(--img-water);
+  --background-image-rings: var(--img-rings);
+  --background-image-silk: var(--img-silk);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    interpolate-size: allow-keywords;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Tấm kính: làm mờ phía sau, viền sáng, bóng đổ nhẹ. Tự đặt màu nền và bo góc khi dùng. */
+@utility glass {
+  isolation: isolate;
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shadow);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Phản hồi khi rê chuột và bấm */
+@utility press {
+  transition: scale 0.3s var(--ease-spring), background-color 0.2s, color 0.2s;
+  &:hover {
+    scale: 1.025;
+  }
+  &:active {
+    scale: 0.97;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1296px;
+  margin-inline: auto;
+}
+
+@utility gutter {
+  padding-inline: clamp(20px, 5vw, 72px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  details::details-content {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--glass-solid);
+  }
+}
+
+/* Vị trí chữ H và thẻ trạng thái theo bề rộng màn hình */
+@layer components {
+  .hero {
+    padding-top: calc(112vw + 44px);
+  }
+  .hero-stage {
+    top: 24px;
+    right: -7vw;
+    width: 112vw;
+  }
+  .hero-tag {
+    top: calc(100vw - 28px);
+    left: 20px;
+  }
+  .hero-text {
+    max-width: 25em;
+  }
+
+  @media (min-width: 600px) and (max-width: 860px) {
+    .hero {
+      padding-top: calc(78vw + 60px);
+    }
+    .hero-stage {
+      right: 11vw;
+      width: 78vw;
+    }
+    .hero-tag {
+      top: 62vw;
+      right: 9vw;
+      left: auto;
+    }
+  }
+
+  @media (min-width: 861px) {
+    .hero {
+      min-height: 760px;
+      padding-top: 140px;
+    }
+    .hero-stage {
+      top: 60px;
+      right: 1vw;
+      width: 62vw;
+    }
+    .hero-tag {
+      top: 560px;
+      right: 7vw;
+      left: auto;
+    }
+    .hero-text {
+      max-width: 35vw;
+    }
+  }
+
+  @media (min-width: 1181px) {
+    .hero {
+      min-height: 900px;
+    }
+    .hero-stage {
+      top: 10px;
+      right: max(1vw, calc((100vw - 1296px) / 2 - 58px));
+      width: min(880px, 62vw);
+    }
+    .hero-tag {
+      top: 640px;
+      right: max(7vw, calc((100vw - 1296px) / 2 + 29px));
+    }
+    .hero-text {
+      max-width: 25em;
+    }
+  }
+}
+
+/* Thanh tiến độ của bước đang chạy lại */
+@layer components {
+  .run-bar {
+    position: absolute;
+    right: 20px;
+    bottom: 12px;
+    left: 20px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: run-bar linear both;
+  }
+}
+@keyframes run-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
