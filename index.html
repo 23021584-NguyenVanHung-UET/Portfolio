@@ -76,7 +76,7 @@
 
     <section id="projects" class="section-pad section-projects">
       <div class="container">
-        <div class="section-heading reveal"><div><div class="section-label"><span class="section-number">01</span><span  data-vi="Dự án tiêu biểu" data-en="Selected work">Dự án tiêu biểu</span></div><h2  data-vi="Ý tưởng thành sản phẩm." data-en="Ideas, put into practice.">Ý tưởng thành sản phẩm.</h2></div><p  data-vi="Ba dự án về dữ liệu, backend và xử lý tài liệu — từ bài toán đến cách triển khai." data-en="Three projects across data, backends and document processing — from the problem to the implementation.">Ba dự án về dữ liệu, backend và xử lý tài liệu — từ bài toán đến cách triển khai.</p></div>
+        <div class="section-heading reveal"><div><div class="section-label"><span class="section-number">01</span><span  data-vi="Dự án tiêu biểu" data-en="Selected work">Dự án tiêu biểu</span></div><h2  data-vi="Ý tưởng thành sản phẩm." data-en="Ideas, put into practice.">Ý tưởng thành sản phẩm.</h2></div><p  data-vi="Bốn dự án về dữ liệu, backend, xử lý tài liệu và công cụ AI — từ bài toán đến cách triển khai." data-en="Four projects across data, backends, document processing and AI tooling — from the problem to the implementation.">Bốn dự án về dữ liệu, backend, xử lý tài liệu và công cụ AI — từ bài toán đến cách triển khai.</p></div>
         <article class="project-card project-featured reveal">
           <div class="project-art score-art">
             <div class="art-topline"><span class="mono">01 / DATA EXPLORER</span><span class="art-symbol" aria-hidden="true">↗</span></div>
@@ -130,6 +130,24 @@
             </div>
           </article>
         </div>
+        <article class="project-card project-featured project-wide reveal">
+          <div class="project-art mcp-art">
+            <div class="art-topline"><span class="mono">04 / AI PRODUCTION PIPELINE</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></div>
+            <div class="mcp-diagram" aria-hidden="true">
+              <div class="auth-diagram"><div class="auth-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>AI client</span></div><span class="flow-line">→</span><div class="auth-node auth-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><span>MCP server</span></div><span class="flow-line">→</span><div class="auth-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg><span>Media</span></div></div>
+              <div class="mcp-steps"><span data-vi="Chia tập" data-en="Episodes">Chia tập</span><span data-vi="Kịch bản" data-en="Screenplay">Kịch bản</span><span data-vi="Kế hoạch Shot" data-en="Shot plan">Kế hoạch Shot</span><span data-vi="Prompt" data-en="Prompts">Prompt</span><span data-vi="Ảnh · Video" data-en="Image · Video">Ảnh · Video</span></div>
+            </div>
+            <div class="art-caption"><span>AI client → MCP → PostgreSQL · S3</span><span class="mono">HUMAN-IN-THE-LOOP</span></div>
+          </div>
+          <div class="project-content">
+            <div class="project-kicker"><span data-vi="Sản phẩm nội bộ" data-en="Internal product">Sản phẩm nội bộ</span><span class="project-category">Python · MCP · React</span></div>
+            <h3>DramaTool Server</h3>
+            <p class="project-summary" data-vi="Server MCP đứng sau một webapp làm phim ngắn AI nhiều tập. Trợ lý AI của người dùng suy luận qua MCP; server giữ dữ liệu, kiểm tra kết quả từng bước và điều phối việc tạo ảnh, video." data-en="An MCP server behind a web app for producing multi-episode AI short films. The user’s AI assistant reasons over MCP; the server owns the data, validates each step’s output and orchestrates image and video generation.">Server MCP đứng sau một webapp làm phim ngắn AI nhiều tập. Trợ lý AI của người dùng suy luận qua MCP; server giữ dữ liệu, kiểm tra kết quả từng bước và điều phối việc tạo ảnh, video.</p>
+            <ul class="tags" aria-label="Tech stack"><li>Python 3.12</li><li>FastAPI</li><li>MCP</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>React</li><li>TypeScript</li></ul>
+            <ul class="project-points"><li data-vi="Bốn tầng core / app / infra / adapters, ranh giới được kiểm bằng import-linter." data-en="Four layers — core, app, infra, adapters — with boundaries enforced by import-linter.">Bốn tầng core / app / infra / adapters, ranh giới được kiểm bằng import-linter.</li><li data-vi="Mỗi bước có checker và trạng thái riêng; người dùng duyệt nội dung và chi phí trên webapp." data-en="Every step has its own checker and state; people approve content and spend in the web app.">Mỗi bước có checker và trạng thái riêng; người dùng duyệt nội dung và chi phí trên webapp.</li><li data-vi="Hơn 700 hàm test pytest và 32 migration Alembic." data-en="700+ pytest test functions and 32 Alembic migrations.">Hơn 700 hàm test pytest và 32 migration Alembic.</li></ul>
+            <div class="project-actions"><span class="project-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-vi="Mã nguồn không công khai" data-en="Source code is private">Mã nguồn không công khai</span></span><button class="button button-text project-more" type="button" data-project="dramatool"><span data-vi="Chi tiết dự án" data-en="Read case study">Chi tiết dự án</span><span aria-hidden="true">＋</span></button></div>
+          </div>
+        </article>
       </div>
     </section>
 

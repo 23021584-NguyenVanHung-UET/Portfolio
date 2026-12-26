@@ -16,5 +16,10 @@
     "description": "Nền tảng thi Toán và xử lý đề OCR với JWT/OAuth2, role hierarchy ADMIN > TEACHER > STUDENT, question bank, tạo đề theo ma trận, snapshot câu hỏi, exam session, autosave, chấm điểm và analytics. Pipeline FastAPI cùng RabbitMQ–MinIO xử lý PDF/DOCX/ảnh, giữ LaTeX, bảng, hình và đánh dấu needs_manual_review khi kết quả chưa chắc chắn.",
     "tags": ["Java 21", "Spring Boot", "Next.js", "FastAPI", "PostgreSQL"],
     "github": "https://github.com/23021584-NguyenVanHung-UET/math-exam-platform"
+  },
+  {
+    "title": "DramaTool Server",
+    "description": "Server MCP đứng sau một webapp làm phim ngắn AI nhiều tập (sản phẩm nội bộ, mã nguồn không công khai). Trợ lý AI của người dùng suy luận qua MCP có OAuth; server giữ dữ liệu, dựng gói việc, chạy checker cho từng bước, tính trạng thái và điều phối worker tạo ảnh, video. Code chia bốn tầng core / app / infra / adapters với import-linter; PostgreSQL, SQLAlchemy, 32 migration Alembic, lưu file trên S3; hơn 700 hàm test pytest; webapp React, TypeScript, Vite.",
+    "tags": ["Python 3.12", "FastAPI", "MCP", "PostgreSQL", "SQLAlchemy", "React", "TypeScript"]
   }
 ]

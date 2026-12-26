@@ -83,6 +83,33 @@ document.addEventListener('DOMContentLoaded', () => {
           ['05 / OCR operations', 'The main document flow is Spring Boot → MinIO/S3 → RabbitMQ → worker → PostgreSQL → review → question bank. FastAPI/SQLite is a separate direct OCR service; uncertain output requires needs_manual_review.']
         ]
       }
+    },
+    dramatool: {
+      number: '04',
+      vi: {
+        title: 'Từ bộ skill viết kịch bản đến dây chuyền làm phim có kiểm soát',
+        intro: 'DramaTool Server là server MCP đứng sau một webapp làm phim ngắn AI nhiều tập. Server không gọi LLM: trợ lý AI của người dùng suy luận qua MCP, còn server giữ dữ liệu, kiểm tra kết quả và điều phối việc tạo ảnh, video.',
+        highlights: [
+          ['01 / AI & server', 'Trợ lý AI như Claude hay ChatGPT kết nối qua MCP có OAuth. Server dựng gói việc cho từng bước, nhận kết quả và lưu lại. AI không tự tiêu tiền: người dùng duyệt nội dung và chi phí trên webapp.'],
+          ['02 / Step pipeline', 'Truyện nguồn đi qua các bước chia tập, kiểm kê tài sản, kịch bản, kế hoạch Shot và prompt. Mỗi bước có checker riêng; khi đầu vào đổi, các bước phía sau được đánh dấu stale kèm lý do.'],
+          ['03 / Architecture', 'Code chia bốn tầng core / app / infra / adapters. Tầng core không biết database, web hay MCP; bốn hợp đồng import-linter chặn import sai tầng.'],
+          ['04 / Data & media', 'PostgreSQL với SQLAlchemy và 32 migration Alembic; file lưu trên S3. Worker chạy nền gọi API tạo ảnh và video, tách khỏi luồng xử lý request.'],
+          ['05 / Testing & UI', 'Hơn 700 hàm test pytest, gồm test đầu-cuối qua HTTP. Webapp viết bằng React, TypeScript và Vite, kiểm thử bằng Vitest.'],
+          ['06 / Scope', 'Đây là sản phẩm nội bộ nên mã nguồn không công khai. Mình sẵn sàng trao đổi về kiến trúc và cách triển khai khi phỏng vấn.']
+        ]
+      },
+      en: {
+        title: 'From screenwriting skills to a controlled film-production pipeline',
+        intro: 'DramaTool Server is the MCP server behind a web app for producing multi-episode AI short films. The server never calls an LLM: the user’s AI assistant reasons over MCP, while the server owns the data, validates results and orchestrates image and video generation.',
+        highlights: [
+          ['01 / AI & server', 'AI assistants such as Claude or ChatGPT connect over MCP with OAuth. The server builds a task pack for each step, receives the result and stores it. The AI never spends money on its own: people approve content and cost in the web app.'],
+          ['02 / Step pipeline', 'Source stories move through episode splitting, asset inventory, screenplay, shot planning and prompts. Each step has its own checker; when an input changes, downstream steps are marked stale with a reason.'],
+          ['03 / Architecture', 'The code is split into core, app, infra and adapters. The core layer knows nothing about the database, web or MCP; four import-linter contracts block cross-layer imports.'],
+          ['04 / Data & media', 'PostgreSQL with SQLAlchemy and 32 Alembic migrations; files are stored on S3. Background workers call image and video generation APIs outside the request path.'],
+          ['05 / Testing & UI', '700+ pytest test functions, including end-to-end tests over HTTP. The web app is built with React, TypeScript and Vite and tested with Vitest.'],
+          ['06 / Scope', 'This is an internal product, so the source code is private. I’m happy to walk through the architecture and implementation in an interview.']
+        ]
+      }
     }
   };
 
